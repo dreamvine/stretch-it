@@ -16,7 +16,7 @@ python3 -m http.server 8080
 
 Open http://127.0.0.1:8080/ and press **Start audio**. A chord starts playing through the stretch. Move Stretch. Press `F` to freeze. Drop a WAV, AIFF, FLAC, Ogg, or MP3 on the panel.
 
-`file://` will not load the AudioWorklet. Use the local server, or the GitHub Pages copy at https://dreamvine.github.io/stretch-it/ once Pages is enabled.
+`file://` will not load the AudioWorklet. Use the local server, or https://dreamvine.github.io/stretch-it/.
 
 ```bash
 npm test
