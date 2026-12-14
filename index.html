@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stretch It</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <main class="unit" id="unit">
+    <header class="top">
+      <div>
+        <p class="brand">Dreamvine Labs</p>
+        <h1>Stretch It</h1>
+      </div>
+      <button id="start" class="start" type="button">Start audio</button>
+    </header>
+
+    <p class="lede">A spectral time stretch. Each hop throws the phase away. Stretch is how slowly the window walks, and the dry signal waits with it.</p>
+
+    <div class="screen" id="screen">
+      <canvas id="spectrum" aria-hidden="true"></canvas>
+      <p class="drop-hint" id="dropHint">Drop a sound here</p>
+    </div>
+    <p class="readout" id="readout">latency 171 ms · head lag —</p>
+
+    <label class="stretch">
+      <span>Stretch <strong id="stretchValue">16.0×</strong></span>
+      <input id="stretch" type="range" min="0" max="1000" step="1" value="401" aria-valuemin="1" aria-valuemax="1000">
+    </label>
+
+    <div class="windows" role="group" aria-label="FFT window">
+      <span>Window</span>
+      <button type="button" data-window="4096">4k <small>85 ms</small></button>
+      <button type="button" data-window="8192" aria-pressed="true">8k <small>171 ms</small></button>
+      <button type="button" data-window="16384">16k <small>341 ms</small></button>
+      <button type="button" data-window="32768">32k <small>683 ms</small></button>
+    </div>
+
+    <div class="transport">
+      <div class="modes" role="group" aria-label="Source">
+        <button type="button" id="modeTone" aria-pressed="true">Tone</button>
+        <button type="button" id="modeLive">Live</button>
+        <button type="button" id="modeFile">Sample</button>
+      </div>
+      <button type="button" id="open">Open</button>
+      <button type="button" id="loop" aria-pressed="false" disabled>Loop</button>
+      <button type="button" id="restart" disabled>Restart</button>
+      <input id="file" type="file" accept="audio/*,.wav,.aiff,.aif,.flac,.ogg,.mp3,.m4a" hidden>
+    </div>
+
+    <label class="seek">
+      <span>Sample head <strong id="seekLabel">—</strong></span>
+      <input id="position" type="range" min="0" max="1000" step="1" value="0" disabled>
+    </label>
+    <p class="file-name" id="fileName">Built-in tone. Open a file or use the microphone.</p>
+
+    <div class="presets" role="group" aria-label="Presets">
+      <button type="button" data-preset="cloud">Cloud</button>
+      <button type="button" data-preset="shimmer">Shimmer</button>
+      <button type="button" data-preset="hold">Hold</button>
+      <button type="button" data-preset="grit">Grit</button>
+    </div>
+
+    <div class="grid">
+      <label>Mix <strong id="mixValue">100%</strong>
+        <input id="mix" type="range" min="0" max="100" step="0.1" value="100">
+      </label>
+      <label>Pitch <strong id="pitchValue">0.0 st</strong>
+        <input id="pitch" type="range" min="-24" max="24" step="0.1" value="0">
+      </label>
+      <label>Shift <strong id="shiftValue">0 Hz</strong>
+        <input id="shift" type="range" min="-2000" max="2000" step="1" value="0">
+      </label>
+      <label>Tilt <strong id="tiltValue">0.0 dB/oct</strong>
+        <input id="tilt" type="range" min="-6" max="6" step="0.1" value="0">
+      </label>
+      <label>Harmonics <strong id="harmonicsValue">0%</strong>
+        <input id="harmonics" type="range" min="-100" max="100" step="1" value="0">
+      </label>
+      <label>Tonal <strong id="tonalValue">0%</strong>
+        <input id="tonal" type="range" min="-100" max="100" step="1" value="0">
+      </label>
+      <label>Spread <strong id="spreadValue">100%</strong>
+        <input id="spread" type="range" min="0" max="100" step="1" value="100">
+      </label>
+      <label>Feedback <strong id="feedbackValue">0%</strong>
+        <input id="feedback" type="range" min="0" max="85" step="0.1" value="0">
+      </label>
+      <label>Gain <strong id="gainValue">0.0 dB</strong>
+        <input id="gain" type="range" min="-24" max="12" step="0.1" value="0">
+      </label>
+      <button type="button" id="freeze" class="freeze" aria-pressed="false">Freeze <kbd>F</kbd></button>
+    </div>
+
+    <p class="foot" id="status">Press Start audio. Mix compares the delayed dry sound with the stretch. <kbd>F</kbd> freezes. <kbd>Space</kbd> restarts a sample.</p>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

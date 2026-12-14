@@ -1,0 +1,11 @@
+{
+  "name": "stretch-it",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/stretch.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
